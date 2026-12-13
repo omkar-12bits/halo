@@ -43,7 +43,7 @@ FAMILIES = {
             "edit": [
                 ("Change only the new job's color from red to yellow; preserve the two blue jobs, slot locations, and exit order.", ["new:yellow", "preserve:blue_jobs,slots,exit_order"]),
                 ("Make the first job pause before exiting; keep the other jobs, queue labels, and FIFO order unchanged.", ["pause:first", "preserve:others,labels,FIFO"]),
-                ("Move the queue label above the boxes; preserve all boxes, job colors, and job motion.", ["label:above", "preserve:boxes,colors,motion"]),
+                ("Move the queue label below the boxes; preserve all boxes, job colors, and job motion.", ["label:below", "preserve:boxes,colors,motion"]),
             ],
         },
         "pendulum": {
