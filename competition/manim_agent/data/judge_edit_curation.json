@@ -1,0 +1,149 @@
+{
+  "rubric": "requested edit and preservation, six before and six after frames",
+  "environment": "local macOS Manim Community 0.22.1; one exact source replacement per edit; all 14 rendered",
+  "judge_passed": 13,
+  "manual_overrides": 1,
+  "records": [
+    {
+      "case_id": "packet_ack_yellow",
+      "request_hash": "a74917645738b0bf1508856e600b0d8de9c0f670d24caf1a9f14f250247dc00e",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035856,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "packet_forward_blue",
+      "request_hash": "96597ad8956d09b49c8ed1d274bd54c30a3f24200b02782a7d80f3c3187ad936",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0036332,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "packet_labels_xyz",
+      "request_hash": "4ce05a312ce013b01cd7c1e546486ca56fabdd32170ce6ddcefd633b3351dd01",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035248,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "packet_nodes_orange",
+      "request_hash": "8511230653c3f57201966a663c5c35939866b599ec8b9d4679cfa2bd1090e4e5",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035728,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "packet_forward_purple",
+      "request_hash": "f356e4694e875d96ebbb39b1887f20b57ca5217e8e4619d1d315f309f920e1fb",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035536,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "packet_nodes_closer",
+      "request_hash": "cec197c5058c8f605b874ccd4d9acf0a3407cd63f77f15701b76201280c5fddc",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0036488,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "packet_large_dot",
+      "request_hash": "9c65cc7d4ba76ac2dd48a639b7fa1db59853265618dc7254ca03e27e6659b81c",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035844,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "timeline_middle_review",
+      "request_hash": "f9d8b55417839762d87d53c098611f0a8cb74a7a0d414c28e4bb8b062213c587",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.003626,
+      "manual_decision": "retain",
+      "manual_override": true
+    },
+    {
+      "case_id": "timeline_marker_blue",
+      "request_hash": "52dbc7cb72f304e5e9df8beb067e33b89eab0f9e41c9295e9c8fb7f2583f4e64",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035552,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "timeline_line_orange",
+      "request_hash": "0bf8372343c4e6f80cb662f875038e2cc780a9fc8cedb61d29cf1a32ad57dad3",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035336,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "timeline_first_plan",
+      "request_hash": "03ed368d3814cfdf4473c6b0a6433da4d744791b5c2142d4acd8013219f19ae9",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035436,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "timeline_square_marker",
+      "request_hash": "e2ced8cdcd181a022e43a5e303da733959a9f23db89c16bcfa93be4a5ad2719b",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035856,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "timeline_faster_marker",
+      "request_hash": "5856b96e0777aad7efc4f6edff49eecef1c4ce7fc0c6d3a9be52da56d8c2f2cd",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0037336,
+      "manual_decision": "retain",
+      "manual_override": false
+    },
+    {
+      "case_id": "timeline_last_done",
+      "request_hash": "e12cb413729cb2148c52a79867cdbd9b3aa215d7c623f92a9ffa21ff660998da",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0035436,
+      "manual_decision": "retain",
+      "manual_override": false
+    }
+  ],
+  "override_note": "timeline_middle_review changes only one label string in the source; the judge falsely reported changed marker motion. The row was retained after source-diff review."
+}

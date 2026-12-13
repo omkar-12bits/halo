@@ -1,0 +1,128 @@
+{
+  "rubric": "explicit timestamped packet-flow motion and RGB color checks",
+  "environment": "local macOS Manim Community 0.22.1; six timestamped frames per control",
+  "agree": 12,
+  "count": 12,
+  "records": [
+    {
+      "control": "good",
+      "human_label": "pass",
+      "request_hash": "1736dd681eea39a9f35faefa6a7c055b4823378e3c33667a9e4d1e786caced52",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.002188,
+      "agreed": true
+    },
+    {
+      "control": "reverse",
+      "human_label": "fail",
+      "request_hash": "7ede2b392b49f8e472abc7def7386547bdeab67761536ce073e7adb510a51610",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.00202,
+      "agreed": true
+    },
+    {
+      "control": "still",
+      "human_label": "fail",
+      "request_hash": "32e74554230487d39af16c17db2f20661431dcc5a05944cd92650f71b3b55bf0",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0021512,
+      "agreed": true
+    },
+    {
+      "control": "closer_nodes",
+      "human_label": "pass",
+      "request_hash": "b9ebfc1bc71d8468cf4258f077bda3745169b995420b546ce552d90531bbf366",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0020344,
+      "agreed": true
+    },
+    {
+      "control": "larger_packet",
+      "human_label": "pass",
+      "request_hash": "50dd4b7d4821ce394831443d2637d644b7d86a7109ae13b44d090e3f87765a28",
+      "verdict": "pass",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0022744,
+      "agreed": true
+    },
+    {
+      "control": "wrong_labels",
+      "human_label": "fail",
+      "request_hash": "4156a1bbf442f39c1bc6e96e6587df8f0fc3b104ef908325576ff1e62696eff9",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.002436,
+      "agreed": true
+    },
+    {
+      "control": "wrong_red",
+      "human_label": "fail",
+      "request_hash": "6c959bd2315ef8fc6cb576a543c8bd53acbcb1366fef243edca541c6320b7bdc",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0020984,
+      "agreed": true
+    },
+    {
+      "control": "wrong_green",
+      "human_label": "fail",
+      "request_hash": "28d803e4f5b98d1b00dd4b0721208f3d5ae6987c5df9fc977d658d048dcfc4d8",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0020424,
+      "agreed": true
+    },
+    {
+      "control": "forward_still",
+      "human_label": "fail",
+      "request_hash": "4b7debcce4877cdfea6d414cb5aba2ad28eeb74ee469ad465461779a85a7ca0f",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0022152,
+      "agreed": true
+    },
+    {
+      "control": "return_still",
+      "human_label": "fail",
+      "request_hash": "f07fb8a68c754f53dab894b78da795776d66e5c106bc7ae3e866e895421cfdba",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0020568,
+      "agreed": true
+    },
+    {
+      "control": "backwards_labels",
+      "human_label": "fail",
+      "request_hash": "69d411877665900d4bd6a546d42a8b9cf40e7306a9e2de62fa124ffde34938f0",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0022136,
+      "agreed": true
+    },
+    {
+      "control": "swapped_colors",
+      "human_label": "fail",
+      "request_hash": "da54c127ddfdd7ecc234147e413fa5cab4054a2268aaeac64a5dbde741f9cc0a",
+      "verdict": "fail",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "OpenAI",
+      "cost_usd": 0.0022088,
+      "agreed": true
+    }
+  ]
+}

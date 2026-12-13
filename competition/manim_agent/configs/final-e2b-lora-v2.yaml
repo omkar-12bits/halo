@@ -1,0 +1,39 @@
+model_name_or_path: google/gemma-4-E2B-it
+model_revision: 4adf15748de9e1a0097b6274cee9c15836c41c37
+attn_implementation: sdpa
+dtype: bfloat16
+
+dataset: /data/final_sft.jsonl
+conversation_field: messages
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+max_length: 2048
+packing: false
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 4
+num_train_epochs: 2.0
+seed: 42
+
+output_dir: /outputs/final-e2b-lora-v2
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 37
+save_total_limit: 3
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0

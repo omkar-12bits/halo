@@ -46,7 +46,11 @@ def main() -> None:
         "Return JSON with each requirement's verdict (pass, fail, uncertain), frame-based evidence, "
         "and an overall verdict. Requirements: three fixed labeled nodes A/B/C; red packet travels "
         "left-to-right; only afterward green acknowledgement travels right-to-left. "
-        "A still or reversed packet fails. Mark timing uncertain if sampled frames cannot establish it."
+        "A still or reversed packet fails. Judge the observed pixels, not the expected colors in the brief. "
+        "Record the observed moving-dot color name and approximate RGB at each phase. Red must be red-dominant "
+        "(R > 1.5*G and R > 1.5*B); yellow is not red. Green must be green-dominant "
+        "(G > 1.5*R and G > 1.5*B); blue is not green. A correct route with a wrong color fails. "
+        "The overall verdict must be fail if any requirement fails. Mark timing uncertain if sampled frames cannot establish it."
     )}]
     for index, seconds in enumerate(TIMESTAMPS):
         png = frame_png(args.video, seconds)
