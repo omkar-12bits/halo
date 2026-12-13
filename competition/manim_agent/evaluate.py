@@ -32,11 +32,17 @@ def main() -> None:
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--max-new-tokens", type=int, default=2048)
+    parser.add_argument("--mode", choices=("create", "edit"), help="Optional mode filter for a pilot")
+    parser.add_argument("--creation-repetition-penalty", type=float, default=1.0)
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
+    if args.creation_repetition_penalty < 1.0:
+        parser.error("--creation-repetition-penalty must be at least 1.0")
     selected_model = resolve_model(args.model, Path.cwd() / "competition/submission.yaml")
     args.out.mkdir(parents=True, exist_ok=False)
-    rows = [json.loads(line) for line in (ROOT / "data" / f"{args.split}.jsonl").read_text().splitlines()]
+    rows = list(enumerate(json.loads(line) for line in (ROOT / "data" / f"{args.split}.jsonl").read_text().splitlines()))
+    if args.mode:
+        rows = [(index, row) for index, row in rows if row["mode"] == args.mode]
     if args.limit is not None:
         rows = rows[: args.limit]
     processor = AutoProcessor.from_pretrained(BASE_MODEL, revision=args.base_revision)
@@ -54,7 +60,7 @@ def main() -> None:
         model = PeftModel.from_pretrained(model, selected_model)
     model.eval()
     records = []
-    for index, row in enumerate(rows):
+    for index, row in rows:
         torch.manual_seed(args.seed + index)
         inputs = processor.apply_chat_template(
             prompt_for(row), add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt"
@@ -67,8 +73,10 @@ def main() -> None:
                 temperature=0.2,
                 top_p=0.9,
                 max_new_tokens=args.max_new_tokens,
+                repetition_penalty=args.creation_repetition_penalty if row["mode"] == "create" else 1.0,
             )
-        source = processor.tokenizer.decode(output[0][inputs["input_ids"].shape[-1] :], skip_special_tokens=True)
+        generated = output[0][inputs["input_ids"].shape[-1] :]
+        source = processor.tokenizer.decode(generated, skip_special_tokens=True)
         verdict = source_contract(source)
         record = {
             "case_id": row["case_id"],
@@ -78,6 +86,8 @@ def main() -> None:
             "source": source,
             "source_contract": verdict,
             "generation_seconds": round(time.monotonic() - start, 3),
+            "generated_tokens": len(generated),
+            "hit_token_limit": len(generated) >= args.max_new_tokens,
         }
         records.append(record)
         (args.out / "generations.jsonl").open("a").write(json.dumps(record) + "\n")
@@ -89,6 +99,8 @@ def main() -> None:
         "base_revision": args.base_revision,
         "split": args.split,
         "seed": args.seed,
+        "mode_filter": args.mode,
+        "creation_repetition_penalty": args.creation_repetition_penalty,
         "passed": passed,
         "attempted": len(records),
         "rate": passed / len(records) if records else None,
