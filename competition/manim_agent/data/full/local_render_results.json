@@ -1,0 +1,205 @@
+{
+  "environment": "local macOS; Manim Community 0.22.1; Cairo; 480p15; not the official Halo image",
+  "records": [
+    {
+      "case_id": "electrical_rc_time_constant",
+      "rendered": true,
+      "local_runtime_seconds": 1.65
+    },
+    {
+      "case_id": "neuroscience_action_potential_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.89
+    },
+    {
+      "case_id": "quantum_energy_gap_absorption",
+      "rendered": true,
+      "local_runtime_seconds": 1.73
+    },
+    {
+      "case_id": "cs_dijkstra_frontier",
+      "rendered": true,
+      "local_runtime_seconds": 1.74
+    },
+    {
+      "case_id": "astronomy_exoplanet_transit_curve",
+      "rendered": true,
+      "local_runtime_seconds": 1.52
+    },
+    {
+      "case_id": "math_parametric_curve_probe",
+      "rendered": true,
+      "local_runtime_seconds": 2.56
+    },
+    {
+      "case_id": "candidate_consumer_surplus_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.44
+    },
+    {
+      "case_id": "candidate_diminishing_marginal_utility_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.3
+    },
+    {
+      "case_id": "physics_streamlines_divergence_demo",
+      "rendered": true,
+      "local_runtime_seconds": 2.14
+    },
+    {
+      "case_id": "cs_linear_probing_collision",
+      "rendered": true,
+      "local_runtime_seconds": 2.1
+    },
+    {
+      "case_id": "candidate_bayes_prior_posterior_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.35
+    },
+    {
+      "case_id": "candidate_osmosis_membrane_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.41
+    },
+    {
+      "case_id": "candidate_population_tuning_curve_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.4
+    },
+    {
+      "case_id": "candidate_equilibrium_shift_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.35
+    },
+    {
+      "case_id": "candidate_lorenz_curve_inequality_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.5
+    },
+    {
+      "case_id": "networking_tcp_aimd",
+      "rendered": true,
+      "local_runtime_seconds": 1.68
+    },
+    {
+      "case_id": "materials_stress_strain_yield",
+      "rendered": true,
+      "local_runtime_seconds": 1.57
+    },
+    {
+      "case_id": "physiology_oxygen_binding_curve",
+      "rendered": true,
+      "local_runtime_seconds": 2.01
+    },
+    {
+      "case_id": "linguistics_constituent_substitution",
+      "rendered": true,
+      "local_runtime_seconds": 1.67
+    },
+    {
+      "case_id": "climate_energy_imbalance",
+      "rendered": true,
+      "local_runtime_seconds": 2.04
+    },
+    {
+      "case_id": "candidate_merge_sort_split_merge_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.25
+    },
+    {
+      "case_id": "control_step_response_story",
+      "rendered": true,
+      "local_runtime_seconds": 1.97
+    },
+    {
+      "case_id": "mechanical_torque_lever_arm",
+      "rendered": true,
+      "local_runtime_seconds": 1.39
+    },
+    {
+      "case_id": "cybersecurity_hash_avalanche",
+      "rendered": true,
+      "local_runtime_seconds": 1.3
+    },
+    {
+      "case_id": "biology_membrane_net_diffusion",
+      "rendered": true,
+      "local_runtime_seconds": 2.91
+    },
+    {
+      "case_id": "epidemiology_reproduction_threshold",
+      "rendered": true,
+      "local_runtime_seconds": 3.56
+    },
+    {
+      "case_id": "packet_ack_yellow",
+      "rendered": true,
+      "local_runtime_seconds": 0.64
+    },
+    {
+      "case_id": "packet_forward_blue",
+      "rendered": true,
+      "local_runtime_seconds": 0.65
+    },
+    {
+      "case_id": "packet_labels_xyz",
+      "rendered": true,
+      "local_runtime_seconds": 0.68
+    },
+    {
+      "case_id": "packet_nodes_orange",
+      "rendered": true,
+      "local_runtime_seconds": 0.65
+    },
+    {
+      "case_id": "packet_forward_purple",
+      "rendered": true,
+      "local_runtime_seconds": 0.66
+    },
+    {
+      "case_id": "packet_nodes_closer",
+      "rendered": true,
+      "local_runtime_seconds": 0.67
+    },
+    {
+      "case_id": "packet_large_dot",
+      "rendered": true,
+      "local_runtime_seconds": 0.66
+    },
+    {
+      "case_id": "timeline_middle_review",
+      "rendered": true,
+      "local_runtime_seconds": 0.7
+    },
+    {
+      "case_id": "timeline_marker_blue",
+      "rendered": true,
+      "local_runtime_seconds": 0.68
+    },
+    {
+      "case_id": "timeline_line_orange",
+      "rendered": true,
+      "local_runtime_seconds": 0.66
+    },
+    {
+      "case_id": "timeline_first_plan",
+      "rendered": true,
+      "local_runtime_seconds": 0.64
+    },
+    {
+      "case_id": "timeline_square_marker",
+      "rendered": true,
+      "local_runtime_seconds": 0.65
+    },
+    {
+      "case_id": "timeline_faster_marker",
+      "rendered": true,
+      "local_runtime_seconds": 0.65
+    },
+    {
+      "case_id": "timeline_last_done",
+      "rendered": true,
+      "local_runtime_seconds": 0.69
+    }
+  ]
+}

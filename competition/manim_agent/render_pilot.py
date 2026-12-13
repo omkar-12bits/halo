@@ -1,5 +1,6 @@
-"""Render each local pilot answer and record first-pass render outcomes."""
+"""Render each local SFT answer and record first-pass render outcomes."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -11,10 +12,15 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main() -> int:
-    output = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/halo-manim-pilot-render").resolve()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", nargs="?", type=Path, default=Path("/tmp/halo-manim-pilot-render"))
+    parser.add_argument("--dataset", type=Path, default=ROOT / "data/pilot/pilot_sft.jsonl")
+    parser.add_argument("--metadata", type=Path, default=ROOT / "data/pilot/pilot_metadata.jsonl")
+    args = parser.parse_args()
+    output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    rows = [json.loads(line) for line in (ROOT / "data/pilot/pilot_sft.jsonl").read_text().splitlines()]
-    metadata = [json.loads(line) for line in (ROOT / "data/pilot/pilot_metadata.jsonl").read_text().splitlines()]
+    rows = [json.loads(line) for line in args.dataset.read_text().splitlines()]
+    metadata = [json.loads(line) for line in args.metadata.read_text().splitlines()]
     clean_env = {key: value for key, value in os.environ.items() if not any(secret in key.upper() for secret in ("TOKEN", "KEY", "SECRET", "PASSWORD"))}
     results = []
     for row, info in zip(rows, metadata, strict=True):
