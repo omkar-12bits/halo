@@ -1,0 +1,5 @@
+# Pilot source notices
+
+Four creation rows in `data/pilot/pilot_sft.jsonl` are adapted from `sebastianboehler/autoresearch-manim`, pinned to commit `31231ff601a0352872a1c6519faba7b97034f2b3`. Their case IDs are `cs_linear_probing_collision`, `physics_streamlines_divergence_demo`, `linguistics_constituent_substitution` and `mechanical_torque_lever_arm`. Each exported row reports `license: MIT`, no `source_url`, and the upstream repository path recorded in `data/pilot/pilot_metadata.jsonl`. The scene class was renamed to `Main`; the rest of each answer is retained. The source repository's `LICENSE` warns that the dataset is mixed-provenance and its repository-level MIT metadata is not a blanket grant over every row. Preserve these row-level notices and review any new row before redistribution.
+
+The four edit rows and their starting scenes are original to this submission. The `Chimanwakis/manim_animation_dataset` revision `3b1c1b958af55300c77e0602cacab8a4a3eeb23e` was inspected but is not in this pilot; its dataset card reports Apache-2.0 metadata, which is not a review of every row's provenance.
