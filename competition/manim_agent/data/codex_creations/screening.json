@@ -1,0 +1,213 @@
+{
+  "environment": "Local macOS Manim Community 0.22.1, Cairo 480p15, sandbox-exec; not the official Halo image",
+  "attempted": 12,
+  "source_contract_passed": 12,
+  "rendered": 12,
+  "manual_motion_passed": 12,
+  "records": [
+    {
+      "case_id": "teacher_magnet_01",
+      "group_id": "magnet_field",
+      "source_sha256": "ec71ca02c437bc8617a8f435618aba6dac198a5838f9bb2a506d71ad1a55db20",
+      "brief_sha256": "564e7140dc4ce0d5e1e388462e6066e0a404d6c532b725f7addcd5ff23687731",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-magnet01-render/000_teacher_magnet_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 6.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Needle turns from vertical to left, aligning with field on the N-pole side; magnet remains fixed.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_sound_01",
+      "group_id": "sound_wave",
+      "source_sha256": "4484f99579304ab4e7dc1ad04457d630c16e6580df72205631c8ad930244efbd",
+      "brief_sha256": "22f7623dbe7380603687ec3cdeb0ecf02ce2b3cd8783dfc0a659d9ddedf690be",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/001_teacher_sound_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 5.8,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Membrane oscillates as three distinct compression bands travel right, one after another.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_prism_01",
+      "group_id": "prism_light",
+      "source_sha256": "405f3c0bb1f8150418d5779558d80539e95c4b79b474faddef5677035a7af2b7",
+      "brief_sha256": "decb339057e7064aafa971c2adbb1cb9dd76ad3bd9e8913bd047d23d5e2df7c1",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/002_teacher_prism_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 5.533,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "White incident ray reaches the fixed prism, then red, green and blue output rays diverge.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_food_01",
+      "group_id": "food_web",
+      "source_sha256": "a169e1d3a328995c60405bad951c1ffb0bfe53c1d99e90e5ff7e6bc7569f6e9a",
+      "brief_sha256": "b69d5f519a817a11c995502fee49a9ae5cb3787efa5a856ca60e090c782e4dc1",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/003_teacher_food_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 5.067,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Fixed Grass, Insect and Bird labels; energy arrow Grass to Insect appears before Insect to Bird.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_plate_01",
+      "group_id": "tectonic_plates",
+      "source_sha256": "3b638568f5168e081034880c4463d7be23fbb036847906cfc369be8bdf6cb2d6",
+      "brief_sha256": "48e9d74bf5edbd8a7e3a2893e340cc696af65955f06b88b526875024d707b7e6",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/004_teacher_plate_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 6.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Two colored plates move in opposite directions; visible central gap opens.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_memory_01",
+      "group_id": "memory_cache",
+      "source_sha256": "c8eb52ed60b14308f53141a910242a2db873ffbad49882bb27d5d42d4ea1764c",
+      "brief_sha256": "cc9e27364dfa66e6c4f36dbcdd491007391726bf8ba4f1cc388b4523dcb7068d",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-memory01-render/000_teacher_memory_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 5.533,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "CPU request reaches cache, miss appears, then labeled block A moves from memory into cache.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_elevator_01",
+      "group_id": "elevator_motion",
+      "source_sha256": "58f9cf2ff2f9e3da0e64c94e58ddbf82b0d5ce5b46f6c4884ba96a2e7daeb108",
+      "brief_sha256": "41f3eb2601142264e47d4c4595ceb56077c12102f87acf416dc8944254b0c5c8",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/006_teacher_elevator_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 6.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Car rises from lower floor to upper floor and pauses; floor lines stay fixed.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_ecology_01",
+      "group_id": "carbon_path",
+      "source_sha256": "291383db20138cd87eae4925906291923558395cad01ccab97359a2bef503995",
+      "brief_sha256": "e4fd7b3e8c50a145daed32f5d277e3b72ae7982145fe724d9704032f622eaf53",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/007_teacher_ecology_01/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 6.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Yellow carbon dot moves from labeled atmosphere to fixed tree.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_elevator_02",
+      "group_id": "elevator_motion",
+      "source_sha256": "97596ab1a1929c0f5b27f03b9167e20b46c01f8c66f522ddd250e30af1eafcec",
+      "brief_sha256": "b2ee49a858b18ee25ca9a2357001f3ab66b3893834078b4302467d1091f0cd15",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-elevator02-render/000_teacher_elevator_02/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 6.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Car climbs past floor lines while indicator changes 1 to 2 to 3 in sequence.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_ecology_02",
+      "group_id": "carbon_path",
+      "source_sha256": "44428256fae53f6e21dc2ae395f0ae9a447730fed78a90a03765ba630a2d548e",
+      "brief_sha256": "e4571d2ea805b2c99720e49bc37eadd55575f8a07ea051a48bff6dd68fb9c905",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/009_teacher_ecology_02/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 5.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Leaf falls first, then two yellow carbon dots move from tree to soil.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_food_02",
+      "group_id": "food_web",
+      "source_sha256": "afed33e406616348054607fb523f2dca952d20ccf5ba5f1d1558f1dcf4b488c6",
+      "brief_sha256": "78c158dbc185ea81f21cd17d0d7f9f60319a9079964614b0d0ae2ce8c9dd5b96",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/010_teacher_food_02/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 5.067,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Two arrows enter fixed Predator from separate Prey A and Prey B nodes.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    },
+    {
+      "case_id": "teacher_plate_02",
+      "group_id": "tectonic_plates",
+      "source_sha256": "a47332e53f63e5c079fb068be57d5dbcd143a7c76213169cb55e5af4decac62d",
+      "brief_sha256": "1f5420196938b030df3d2242828a5e9a5c83481f49a531c3dfa278face2315a9",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "local_video": "/tmp/halo-codex-12-render/011_teacher_plate_02/media/videos/scene/480p15/Main.mp4",
+      "duration_seconds": 6.0,
+      "manual_motion_review": "pass",
+      "reviewer_notes": "Plate B slides left and below Plate A while two boundary labels remain fixed.",
+      "provenance": "Codex-authored for this submission",
+      "author_model": "gpt-6.2-sol"
+    }
+  ]
+}

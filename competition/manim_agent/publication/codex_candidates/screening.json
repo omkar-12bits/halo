@@ -1,0 +1,179 @@
+{
+  "environment": "local macOS Manim Community 0.22.1 via sandbox-exec; not official Halo image",
+  "review_method": "Sampled frames at approximately 15%, 50%, and 85% of each clip, inspected against prompt and source. Not frame-by-frame review.",
+  "reviewed_at_utc": "2026-12-13T16:48:19.586336+00:00",
+  "attempted": 12,
+  "source_contract_passed": 12,
+  "rendered": 12,
+  "manual_motion_passed": 12,
+  "records": [
+    {
+      "case_id": "teacher_ecology_03",
+      "source_sha256": "ad20840994ebe1f8c42f5a8da6c71514d21babc3d65f219031730db43e7f6cb4",
+      "brief_sha256": "33e0fe67574260e42741784a4e47569af87dc73e91ac4dfee6095ccfef84c9b4",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 5.733,
+      "local_video": "/private/tmp/halo-codex-ecology-render-final-20261213/000_teacher_ecology_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Flame appears first; carbon dot moves from fuel to emissions cloud. Flame is a simple orange polygon."
+    },
+    {
+      "case_id": "teacher_elevator_03",
+      "source_sha256": "bcc50c54ab5d1bcc28944db1fbc0d47e2dfa3b37ea68c476ab97c5347622a9e2",
+      "brief_sha256": "d4b1a8f0aa7752c68f3558c62897ac79c392b117c17ac690ecb99193e3c825d0",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 7.0,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/001_teacher_elevator_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Car descends from floor 3, pauses at floor 2, then reaches floor 1."
+    },
+    {
+      "case_id": "teacher_food_03",
+      "source_sha256": "990e58855d03bb900e5450721f91578969855910504fc97a8f70cad0f280de81",
+      "brief_sha256": "6d12c17984c39e6d45923147a8d519db923c2c5396407dddbe438623f9a19e98",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 5.733,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/002_teacher_food_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Fixed producer, consumer, decomposer nodes; red marker travels along each new arrow in sequence."
+    },
+    {
+      "case_id": "teacher_magnet_02",
+      "source_sha256": "1da4ce742cf81374c1bd42723fd22c6109e5056ce56c2db7da478b3c763fe182",
+      "brief_sha256": "c63014621e366492dfe0547e938133580bb34c0d4f8b3db07a60d5b8b5494a14",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 5.6,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/003_teacher_magnet_02/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Three arrows appear in sequence above fixed N/S magnet, indicating N-to-S path."
+    },
+    {
+      "case_id": "teacher_magnet_03",
+      "source_sha256": "ac4ef8c31ad4bd3308a52f5b25a4872c953b930b98a3b0f4eed6e80983f4b8fc",
+      "brief_sha256": "cf103736ad67282d3c49ebda89ea9395caf6d3180a60ef44d6ba9059109087ac",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.0,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/004_teacher_magnet_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Yellow filing moves from right to the magnet north pole while magnet stays fixed."
+    },
+    {
+      "case_id": "teacher_memory_02",
+      "source_sha256": "117f086d636a3498a92340d0dfdb9c6cde1371b953b7621ba214ca448f4983de",
+      "brief_sha256": "9344333d80b25103dac5cc8f8c6e9d58958dae1e6de5b3deb6438ae15546cf76",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.067,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/005_teacher_memory_02/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Request reaches cache; HIT appears and response returns left; memory remains untouched."
+    },
+    {
+      "case_id": "teacher_memory_03",
+      "source_sha256": "3c964ddfa5f53e03028d9fadaea7cf84c2c5137f778756b403669c883bc9ad92",
+      "brief_sha256": "aede57fa185ca7c9204b409a0960d89fba6dda1293c5dbbd93552e908eff170c",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.066,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/006_teacher_memory_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Old yellow cache block moves out and disappears before orange block arrives from memory."
+    },
+    {
+      "case_id": "teacher_plate_03",
+      "source_sha256": "6607bfbcb64e536cc0128f1b22650e059eebd7043d6005486bc5b623ee099e24",
+      "brief_sha256": "e618db26be3b14e4a163d9b235974492721c32efb8c49c2e120c7a20b219f774",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.533,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/007_teacher_plate_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Two plates move together and a mountain rises at the boundary."
+    },
+    {
+      "case_id": "teacher_prism_02",
+      "source_sha256": "05353b36289e608ca62eca5a4d6a34a935af50d078517de6023ef942cc71abf5",
+      "brief_sha256": "a92b99c7f82c24142d62b914145abb0b0136c6464e7bb73df250199f31c48596",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.6,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/008_teacher_prism_02/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Red ray bends at entrance and again at exit of fixed triangular prism."
+    },
+    {
+      "case_id": "teacher_prism_03",
+      "source_sha256": "8501c713d418178713617efcaed13196224cbec505b5d305b3d07107988d8180",
+      "brief_sha256": "f48a0e05cf9f084ce5b90f7c7dacb568081a13c6d5e5eed2c391980283cf20a2",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.0,
+      "local_video": "/private/tmp/halo-codex-prism-render-final-20261213/000_teacher_prism_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Light dot moves to angled mirror then up-right along reflected ray; rerendered corrected path."
+    },
+    {
+      "case_id": "teacher_sound_02",
+      "source_sha256": "61592c325025acce9a9619686d51d50fea4848aed9900129455a4733274fbde0",
+      "brief_sha256": "f6b44e29270dbd12f4f52312e480e8eceb0a1db49c94de793a14b8c2928c181c",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 6.6,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/010_teacher_sound_02/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "First yellow pulse remains ahead of delayed orange pulse moving right."
+    },
+    {
+      "case_id": "teacher_sound_03",
+      "source_sha256": "b830bb4e5a1767d65597bd38d736d6312558e2976ac991d7c9c7cb1328e3740a",
+      "brief_sha256": "46c7bd55b716151dff0972d186f2775d6628bf53dc7948f4cb9902f2502227b6",
+      "source_contract": {
+        "pass": true,
+        "reason": "Source contract only; visible behavior unverified"
+      },
+      "rendered": true,
+      "manual_motion_review": "pass",
+      "duration_seconds": 7.6,
+      "local_video": "/private/tmp/halo-codex-creation-renders-authorized-20261213/011_teacher_sound_03/media/videos/scene/480p15/Main.mp4",
+      "reviewer_notes": "Yellow pulse reaches wall then orange reflected pulse returns left to source."
+    }
+  ]
+}

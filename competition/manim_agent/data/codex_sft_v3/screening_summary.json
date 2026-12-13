@@ -1,0 +1,42 @@
+{
+  "base_rows": 37,
+  "added_creations": 24,
+  "total_rows": 61,
+  "accepted_case_ids": [
+    "teacher_magnet_01",
+    "teacher_sound_01",
+    "teacher_prism_01",
+    "teacher_food_01",
+    "teacher_plate_01",
+    "teacher_memory_01",
+    "teacher_elevator_01",
+    "teacher_ecology_01",
+    "teacher_elevator_02",
+    "teacher_ecology_02",
+    "teacher_food_02",
+    "teacher_plate_02",
+    "teacher_ecology_03",
+    "teacher_elevator_03",
+    "teacher_food_03",
+    "teacher_magnet_02",
+    "teacher_magnet_03",
+    "teacher_memory_02",
+    "teacher_memory_03",
+    "teacher_plate_03",
+    "teacher_prism_02",
+    "teacher_prism_03",
+    "teacher_sound_02",
+    "teacher_sound_03"
+  ],
+  "rejected": [],
+  "split_groups_disjoint": true,
+  "retained_rows_render_and_motion_approved": true,
+  "source_inputs": [
+    "data/codex_creations/creation_candidates.jsonl",
+    "publication/codex_candidates/creation_candidates.jsonl"
+  ],
+  "screening_inputs": [
+    "data/codex_creations/screening.json",
+    "publication/codex_candidates/screening.json"
+  ]
+}
