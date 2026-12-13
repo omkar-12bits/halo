@@ -31,10 +31,10 @@ track: "ft-gemma"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Gemma 4 E2B improves targeted Manim edit source generation"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo SFT trained a Gemma 4 E2B LoRA adapter on 37 creation and edit conversations. Its source-contract gains are concentrated in targeted edits; visual creation remains weak."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,9 +55,9 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  config: "competition/manim_agent/configs/final-e2b-lora-v2.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,24 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "source_contract_pass_rate"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "%"
+  baseline: 0.0    # headline number WITHOUT your change (base commit, or the base model)
+  value: 66.6666666666       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Frozen six-case test subset, one case per family (3 create, 3 edit), matched seeds 42/43/44; original case seed = run seed + 36-case index; RTX 6000 PRO; Gemma 4 E2B-it revision 4adf15748de9e1a0097b6274cee9c15836c41c37; temperature 0.2, top_p 0.9, max_new_tokens 3072, repetition penalty 1.0. Source only: base 0/18, tuned 12/18; create 0/9 vs 3/9, edit 0/9 vs 9/9. Percentages truncated down to 10 decimals."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+  - {label: "frozen rerun6 seed 42, base 0/6, tuned 5/6", baseline: 0.0, value: 83.3333333333}
+  - {label: "frozen rerun6 seed 43, base 0/6, tuned 4/6", baseline: 0.0, value: 66.6666666666}
+  - {label: "frozen rerun6 seed 44, base 0/6, tuned 3/6", baseline: 0.0, value: 50.0}
+  - {label: "extended full test seed 42, base 0/36, tuned 24/36", baseline: 0.0, value: 66.6666666666}
+  - {label: "extended full test seed 43, base 0/36, tuned 23/36", baseline: 0.0, value: 63.8888888888}
+  - {label: "extended full test seed 44, base 0/36, tuned 23/36", baseline: 0.0, value: 63.8888888888}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,10 +110,10 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/manim_agent/configs/final-e2b-lora-v2.yaml"            # path of the Halo config you trained with
+  command: "bash /configs/run_final_v2.sh"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  dataset_code: "competition/manim_agent/prepare_final.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
@@ -149,16 +155,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["https://huggingface.co/datasets/sebastianboehler/autoresearch-manim/tree/31231ff601a0352872a1c6519faba7b97034f2b3"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/manim_agent/artifacts/final_test_summary.json", "competition/manim_agent/artifacts/rerun_subset_source_summary.json", "competition/manim_agent/artifacts/final_test_job_pointers.json", "competition/manim_agent/artifacts/repro6_private_validation.json"]       # paths with logs, traces or profiles
+agents: [{name: "Codex", model: "GPT-6"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The full 36-case source test was base 0/108 vs v2 70/108 across matched seeds 42/43/44. Local macOS render/manual review was base 0/108 vs v2 57/108 renders and 30/108 visual passes, all edits; creations had 0/54 visual passes. The six-case rerun subset had v2 7/18 local renders and 0/18 visual passes. A separate private selector check in the Halo image reproduced seed-42 source counts 0/6 vs 5/6 in 444 GPU running seconds; it did not test public artifact access or a clean checkout. Local visual checks are not official-image scores."           # free form: anything else the judges should know
+limitations: "The official Halo image lacks Manim and FFmpeg; the credential-free metric checks source, not visible behavior. Creation from scratch remains unreliable. The clean public-artifact reproduce command and cold-cache runtime remain untested."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

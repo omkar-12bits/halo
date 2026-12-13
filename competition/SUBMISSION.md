@@ -1,45 +1,33 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
 - Track: ft-gemma
 - Model: google/gemma-4-E2B-it
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Best-use tracks: none claimed
 - Team lead: @omkar-12bits
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Branch of the public fork that holds the final code: pending; work is private
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Halo SFT trained a LoRA adapter for the pinned Gemma 4 E2B instruction model on 37 Manim creation and edit conversations. The selected recipe is `competition/manim_agent/configs/final-e2b-lora-v2.yaml`, and the adapter is checkpoint-74. Data conversion and frozen evaluation live under `competition/manim_agent/`. The output contract asks for a complete `class Main(Scene)` program; source-contract gains are concentrated in targeted edits.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On a score-independent six-case rerun subset, the base passed 0/18 first-response source checks and v2 passed 12/18 (66.6666666666%, truncated down) across matched seeds 42, 43 and 44. V2 passed 5/6, 4/6 and 3/6 by seed; creation was 3/9 and edits 9/9, against zero base passes. The separate full 36-case test gave base 0/108 and v2 70/108 source passes. All runs used one RTX 6000 PRO, temperature 0.2, top-p 0.9 and a 3,072-token output limit. Source passes do not establish visible animation quality. Local macOS review found 30/108 v2 manual visual passes on the full test, all edits; creation had 0/54, and the six-case subset had 0/18.
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+A private selector check in the Halo image reproduced the seed-42 source counts, base 0/6 and v2 5/6, in 444 GPU running seconds. The credential-free clean-checkout command, public model and dataset links, and measured cold-cache runtime are pending. `run.command` and `finetune.eval_command` remain empty until the same command succeeds on the base commit and submitted branch.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The pinned `sebastianboehler/autoresearch-manim` dataset revision `31231ff601a0352872a1c6519faba7b97034f2b3` supplies adapted creation examples. Row-level MIT tags and source paths are retained in the dataset metadata.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The official Halo image lacks Manim and FFmpeg. Its source score is distinct from local renders and manual video review. Creation from scratch remains unreliable; no general coding improvement is claimed.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @omkar-12bits, 2026-12-13
