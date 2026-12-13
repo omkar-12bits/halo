@@ -1,4 +1,4 @@
-"""Prepare paired local renders and frame sheets for manual dev review."""
+"""Prepare paired local renders and frame sheets for manual split review."""
 
 import argparse
 import io
@@ -18,12 +18,12 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def prepare_rows(path: Path, manifest: list[dict]) -> list[dict]:
+def prepare_rows(path: Path, manifest: list[dict], split: str) -> list[dict]:
     rows = read_jsonl(path)
     expected = [row["case_id"] for row in manifest]
     actual = [row.get("case_id") for row in rows]
     if actual != expected:
-        raise ValueError(f"Generation case order differs from frozen dev manifest: {actual}")
+        raise ValueError(f"Generation case order differs from frozen {split} manifest: {actual}")
     for row in rows:
         if not isinstance(row.get("source"), str) or not isinstance(row.get("seed"), int):
             raise ValueError(f"Missing source or integer seed: {row['case_id']}")
@@ -77,16 +77,20 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", required=True, type=Path, help="Base generations.jsonl")
     parser.add_argument("--tuned", required=True, type=Path, help="Tuned generations.jsonl")
+    parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--seed", type=int, help="Expected first seed; following cases must increment by one")
     parser.add_argument("--out", required=True, type=Path, help="New output directory under /tmp")
     args = parser.parse_args()
     out = args.out.resolve()
     if not out.is_relative_to(Path("/tmp").resolve()) and not out.is_relative_to(Path("/private/tmp")):
         parser.error("--out must be under /tmp")
-    manifest = read_jsonl(ROOT / "data/dev.jsonl")
-    base = prepare_rows(args.base, manifest)
-    tuned = prepare_rows(args.tuned, manifest)
+    manifest = read_jsonl(ROOT / "data" / f"{args.split}.jsonl")
+    base = prepare_rows(args.base, manifest, args.split)
+    tuned = prepare_rows(args.tuned, manifest, args.split)
     if [row["seed"] for row in base] != [row["seed"] for row in tuned]:
         parser.error("Base and tuned generation seeds differ")
+    if args.seed is not None and [row["seed"] for row in base] != list(range(args.seed, args.seed + len(manifest))):
+        parser.error("Generation seeds do not match --seed plus case index")
     out.mkdir(parents=True, exist_ok=False)
     rendered = {"base": render(args.base, out / "base-renders"), "tuned": render(args.tuned, out / "tuned-renders")}
     sheets = out / "contact-sheets"
@@ -128,7 +132,9 @@ def main() -> None:
             "reviewer_notes": "",
         })
     summary = {
-        "scope": "Frozen 12-case dev only; local source/render evidence, not official image or visual score",
+        "scope": f"Frozen {len(manifest)}-case {args.split}; local source/render evidence, not official image or visual score",
+        "split": args.split,
+        "seed": args.seed if args.seed is not None else base[0]["seed"],
         "base_generations": str(args.base.resolve()),
         "tuned_generations": str(args.tuned.resolve()),
         "base_source_passed": sum(row["base"]["source_contract"]["pass"] for row in records),
