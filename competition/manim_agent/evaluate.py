@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 
 import torch
+from model_resolution import BASE_MODEL, resolve_model
 from peft import PeftModel
 from prepare_pilot import SYSTEM
 from source_checks import source_contract
@@ -15,7 +16,6 @@ from halo.model_loading.finalization import finalize_loaded_model
 from halo.models.attention.selection import resolve_build_attn_implementation
 
 ROOT = Path(__file__).resolve().parent
-BASE_MODEL = "google/gemma-4-E2B-it"
 def prompt_for(row: dict) -> list[dict[str, str]]:
     user = row["brief"]
     if row["mode"] == "edit":
@@ -26,7 +26,7 @@ def prompt_for(row: dict) -> list[dict[str, str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True, help="base or a local PEFT adapter directory")
+    parser.add_argument("--model", required=True, help="base, auto, or a local/Hub PEFT adapter")
     parser.add_argument("--base-revision", required=True)
     parser.add_argument("--split", choices=("dev", "test"), required=True)
     parser.add_argument("--seed", type=int, required=True)
@@ -34,6 +34,7 @@ def main() -> None:
     parser.add_argument("--max-new-tokens", type=int, default=2048)
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
+    selected_model = resolve_model(args.model, Path.cwd() / "competition/submission.yaml")
     args.out.mkdir(parents=True, exist_ok=False)
     rows = [json.loads(line) for line in (ROOT / "data" / f"{args.split}.jsonl").read_text().splitlines()]
     if args.limit is not None:
@@ -49,8 +50,8 @@ def main() -> None:
         attn_implementation=attention,
     )
     finalize_loaded_model(model)
-    if args.model != "base":
-        model = PeftModel.from_pretrained(model, args.model)
+    if selected_model not in ("base", BASE_MODEL):
+        model = PeftModel.from_pretrained(model, selected_model)
     model.eval()
     records = []
     for index, row in enumerate(rows):
@@ -83,7 +84,7 @@ def main() -> None:
     passed = sum(record["source_contract"]["pass"] for record in records)
     summary = {
         "metric": "source_contract_pass_rate; not a visual score",
-        "model": args.model,
+        "model": selected_model,
         "base_model": BASE_MODEL,
         "base_revision": args.base_revision,
         "split": args.split,
