@@ -1,0 +1,198 @@
+{
+  "scope": "Frozen source-contract subsets from complete 36-case final-test generations; no visual scoring",
+  "full_test_manifest_sha256": "b34cd5a5b0c36656ad25150c91a35fc2a02eded516c15daad01bf556043b56d7",
+  "subsets": {
+    "repro6": {
+      "case_list_sha256": "9efdd85c779e36589a3a5ea463ed7cf823c5d28f4e84c4ed7bcb389db0fd0bac",
+      "case_ids": [
+        "binary_search_create_01",
+        "orbit_create_01",
+        "traffic_light_create_01",
+        "sorting_bars_edit_01",
+        "water_cycle_edit_01",
+        "circuit_edit_01"
+      ],
+      "seeds": {
+        "42": {
+          "base": {
+            "sha256": "8a0aa872753e6fa68e19d514b87db63f8c3f36cd3a97608e7e74d3fa784f8b86",
+            "attempted": 6,
+            "source_pass": 0,
+            "create_source_pass": 0,
+            "edit_source_pass": 0,
+            "generation_seconds_sum": 99.788,
+            "generated_tokens_sum": 2790,
+            "token_cap_hits": 0
+          },
+          "tuned": {
+            "sha256": "5fe2ef51c3621fd382447e340a31558ed2fd373781ccb984dd6f2683cde6f771",
+            "attempted": 6,
+            "source_pass": 5,
+            "create_source_pass": 2,
+            "edit_source_pass": 3,
+            "generation_seconds_sum": 281.766,
+            "generated_tokens_sum": 7195,
+            "token_cap_hits": 2
+          }
+        },
+        "43": {
+          "base": {
+            "sha256": "6c46ddc8a187d6ea6930735eb4ac625be2f034190151a3b453eed243b34aef91",
+            "attempted": 6,
+            "source_pass": 0,
+            "create_source_pass": 0,
+            "edit_source_pass": 0,
+            "generation_seconds_sum": 93.745,
+            "generated_tokens_sum": 2585,
+            "token_cap_hits": 0
+          },
+          "tuned": {
+            "sha256": "347fef527f52815cf6eb0cd125527bdfada52dd226d637453a8874b142af870f",
+            "attempted": 6,
+            "source_pass": 4,
+            "create_source_pass": 1,
+            "edit_source_pass": 3,
+            "generation_seconds_sum": 290.377,
+            "generated_tokens_sum": 7187,
+            "token_cap_hits": 2
+          }
+        },
+        "44": {
+          "base": {
+            "sha256": "d4608699da83eddca5978426b974f250196a2580ffdb097af42bff2d79c94748",
+            "attempted": 6,
+            "source_pass": 0,
+            "create_source_pass": 0,
+            "edit_source_pass": 0,
+            "generation_seconds_sum": 91.744,
+            "generated_tokens_sum": 2673,
+            "token_cap_hits": 0
+          },
+          "tuned": {
+            "sha256": "bbe9766851ef6026a15fafba23821bd56706e4260f2e98c8652fe8e49e2d372c",
+            "attempted": 6,
+            "source_pass": 3,
+            "create_source_pass": 0,
+            "edit_source_pass": 3,
+            "generation_seconds_sum": 415.784,
+            "generated_tokens_sum": 10078,
+            "token_cap_hits": 3
+          }
+        }
+      },
+      "aggregate": {
+        "base": {
+          "attempted": 18,
+          "source_pass": 0,
+          "create_source_pass": 0,
+          "edit_source_pass": 0
+        },
+        "tuned": {
+          "attempted": 18,
+          "source_pass": 12,
+          "create_source_pass": 3,
+          "edit_source_pass": 9
+        }
+      }
+    },
+    "repro12": {
+      "case_list_sha256": "79faf3df01d38a1030191c69e43b5010c80373b35c393a7850414f845e79c6b3",
+      "case_ids": [
+        "binary_search_create_01",
+        "binary_search_edit_01",
+        "orbit_create_01",
+        "orbit_edit_01",
+        "traffic_light_create_01",
+        "traffic_light_edit_01",
+        "sorting_bars_create_01",
+        "sorting_bars_edit_01",
+        "water_cycle_create_01",
+        "water_cycle_edit_01",
+        "circuit_create_01",
+        "circuit_edit_01"
+      ],
+      "seeds": {
+        "42": {
+          "base": {
+            "sha256": "8a0aa872753e6fa68e19d514b87db63f8c3f36cd3a97608e7e74d3fa784f8b86",
+            "attempted": 12,
+            "source_pass": 0,
+            "create_source_pass": 0,
+            "edit_source_pass": 0,
+            "generation_seconds_sum": 211.217,
+            "generated_tokens_sum": 6229,
+            "token_cap_hits": 0
+          },
+          "tuned": {
+            "sha256": "5fe2ef51c3621fd382447e340a31558ed2fd373781ccb984dd6f2683cde6f771",
+            "attempted": 12,
+            "source_pass": 8,
+            "create_source_pass": 2,
+            "edit_source_pass": 6,
+            "generation_seconds_sum": 669.484,
+            "generated_tokens_sum": 17118,
+            "token_cap_hits": 5
+          }
+        },
+        "43": {
+          "base": {
+            "sha256": "6c46ddc8a187d6ea6930735eb4ac625be2f034190151a3b453eed243b34aef91",
+            "attempted": 12,
+            "source_pass": 0,
+            "create_source_pass": 0,
+            "edit_source_pass": 0,
+            "generation_seconds_sum": 203.327,
+            "generated_tokens_sum": 5937,
+            "token_cap_hits": 0
+          },
+          "tuned": {
+            "sha256": "347fef527f52815cf6eb0cd125527bdfada52dd226d637453a8874b142af870f",
+            "attempted": 12,
+            "source_pass": 8,
+            "create_source_pass": 2,
+            "edit_source_pass": 6,
+            "generation_seconds_sum": 687.808,
+            "generated_tokens_sum": 17110,
+            "token_cap_hits": 5
+          }
+        },
+        "44": {
+          "base": {
+            "sha256": "d4608699da83eddca5978426b974f250196a2580ffdb097af42bff2d79c94748",
+            "attempted": 12,
+            "source_pass": 0,
+            "create_source_pass": 0,
+            "edit_source_pass": 0,
+            "generation_seconds_sum": 263.524,
+            "generated_tokens_sum": 8236,
+            "token_cap_hits": 1
+          },
+          "tuned": {
+            "sha256": "bbe9766851ef6026a15fafba23821bd56706e4260f2e98c8652fe8e49e2d372c",
+            "attempted": 12,
+            "source_pass": 7,
+            "create_source_pass": 1,
+            "edit_source_pass": 6,
+            "generation_seconds_sum": 716.293,
+            "generated_tokens_sum": 17400,
+            "token_cap_hits": 5
+          }
+        }
+      },
+      "aggregate": {
+        "base": {
+          "attempted": 36,
+          "source_pass": 0,
+          "create_source_pass": 0,
+          "edit_source_pass": 0
+        },
+        "tuned": {
+          "attempted": 36,
+          "source_pass": 23,
+          "create_source_pass": 5,
+          "edit_source_pass": 18
+        }
+      }
+    }
+  }
+}

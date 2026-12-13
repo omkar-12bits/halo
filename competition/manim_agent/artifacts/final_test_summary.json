@@ -1,0 +1,184 @@
+{
+  "scope": "Three matched local reviews on frozen final test; local renders/manual review, not an official-image visual score",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "pairs": 108,
+  "per_seed": {
+    "42": {
+      "base": {
+        "create": {
+          "attempted": 18,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        },
+        "edit": {
+          "attempted": 18,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        },
+        "all": {
+          "attempted": 36,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        }
+      },
+      "tuned": {
+        "create": {
+          "attempted": 18,
+          "source_pass": 6,
+          "local_render": 1,
+          "manual_visual_pass": 0
+        },
+        "edit": {
+          "attempted": 18,
+          "source_pass": 18,
+          "local_render": 17,
+          "manual_visual_pass": 10
+        },
+        "all": {
+          "attempted": 36,
+          "source_pass": 24,
+          "local_render": 18,
+          "manual_visual_pass": 10
+        }
+      }
+    },
+    "43": {
+      "base": {
+        "create": {
+          "attempted": 18,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        },
+        "edit": {
+          "attempted": 18,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        },
+        "all": {
+          "attempted": 36,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        }
+      },
+      "tuned": {
+        "create": {
+          "attempted": 18,
+          "source_pass": 5,
+          "local_render": 4,
+          "manual_visual_pass": 0
+        },
+        "edit": {
+          "attempted": 18,
+          "source_pass": 18,
+          "local_render": 17,
+          "manual_visual_pass": 10
+        },
+        "all": {
+          "attempted": 36,
+          "source_pass": 23,
+          "local_render": 21,
+          "manual_visual_pass": 10
+        }
+      }
+    },
+    "44": {
+      "base": {
+        "create": {
+          "attempted": 18,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        },
+        "edit": {
+          "attempted": 18,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        },
+        "all": {
+          "attempted": 36,
+          "source_pass": 0,
+          "local_render": 0,
+          "manual_visual_pass": 0
+        }
+      },
+      "tuned": {
+        "create": {
+          "attempted": 18,
+          "source_pass": 5,
+          "local_render": 1,
+          "manual_visual_pass": 0
+        },
+        "edit": {
+          "attempted": 18,
+          "source_pass": 18,
+          "local_render": 17,
+          "manual_visual_pass": 10
+        },
+        "all": {
+          "attempted": 36,
+          "source_pass": 23,
+          "local_render": 18,
+          "manual_visual_pass": 10
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "base": {
+      "create": {
+        "attempted": 54,
+        "source_pass": 0,
+        "local_render": 0,
+        "manual_visual_pass": 0
+      },
+      "edit": {
+        "attempted": 54,
+        "source_pass": 0,
+        "local_render": 0,
+        "manual_visual_pass": 0
+      },
+      "all": {
+        "attempted": 108,
+        "source_pass": 0,
+        "local_render": 0,
+        "manual_visual_pass": 0
+      }
+    },
+    "tuned": {
+      "create": {
+        "attempted": 54,
+        "source_pass": 16,
+        "local_render": 6,
+        "manual_visual_pass": 0
+      },
+      "edit": {
+        "attempted": 54,
+        "source_pass": 54,
+        "local_render": 51,
+        "manual_visual_pass": 30
+      },
+      "all": {
+        "attempted": 108,
+        "source_pass": 70,
+        "local_render": 57,
+        "manual_visual_pass": 30
+      }
+    }
+  },
+  "environment": {
+    "source": "Halo blackwell-1.3.0 GPU jobs",
+    "render_and_manual": "local macOS Manim Community 0.22.1; not official-image visual score"
+  },
+  "test_manifest_sha256": "b34cd5a5b0c36656ad25150c91a35fc2a02eded516c15daad01bf556043b56d7"
+}
