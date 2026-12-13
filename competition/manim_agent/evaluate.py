@@ -1,7 +1,6 @@
 """Generate fresh Gemma scenes and report a credential-free source contract score."""
 
 import argparse
-import ast
 import json
 import time
 from pathlib import Path
@@ -9,6 +8,7 @@ from pathlib import Path
 import torch
 from peft import PeftModel
 from prepare_pilot import SYSTEM
+from source_checks import source_contract
 from transformers import AutoConfig, AutoModelForImageTextToText, AutoProcessor
 
 from halo.model_loading.finalization import finalize_loaded_model
@@ -16,42 +16,6 @@ from halo.models.attention.selection import resolve_build_attn_implementation
 
 ROOT = Path(__file__).resolve().parent
 BASE_MODEL = "google/gemma-4-E2B-it"
-FORBIDDEN_CALLS = {"ImageMobject", "SVGMobject", "MathTex", "Tex"}
-
-
-def source_contract(source: str) -> dict:
-    """Check syntax and declared Manim entry point, not visible animation quality."""
-    if source.lstrip().startswith("```"):
-        return {"pass": False, "reason": "Markdown fence"}
-    try:
-        tree = ast.parse(source)
-    except SyntaxError as exc:
-        return {"pass": False, "reason": f"SyntaxError: {exc.msg}"}
-    imports = [node for node in tree.body if isinstance(node, (ast.Import, ast.ImportFrom))]
-    if not imports or any(
-        (isinstance(node, ast.ImportFrom) and node.module != "manim")
-        or (isinstance(node, ast.Import) and any(alias.name != "manim" for alias in node.names))
-        for node in imports
-    ):
-        return {"pass": False, "reason": "Import outside manim or no manim import"}
-    scenes = [
-        node for node in tree.body
-        if isinstance(node, ast.ClassDef)
-        and any(isinstance(base, ast.Name) and base.id == "Scene" for base in node.bases)
-    ]
-    if len(scenes) != 1 or scenes[0].name != "Main":
-        return {"pass": False, "reason": "Expected exactly class Main(Scene)"}
-    construct = [node for node in scenes[0].body if isinstance(node, ast.FunctionDef) and node.name == "construct"]
-    if len(construct) != 1:
-        return {"pass": False, "reason": "No construct method"}
-    calls = [node.func.id for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)]
-    if FORBIDDEN_CALLS.intersection(calls):
-        return {"pass": False, "reason": "External asset or LaTeX call"}
-    if not any(isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "play" for node in ast.walk(construct[0])):
-        return {"pass": False, "reason": "No animation play call"}
-    return {"pass": True, "reason": "Source contract only; visible behavior unverified"}
-
-
 def prompt_for(row: dict) -> list[dict[str, str]]:
     user = row["brief"]
     if row["mode"] == "edit":
