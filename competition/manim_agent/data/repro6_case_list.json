@@ -1,0 +1,43 @@
+{
+  "split": "test",
+  "selection_rule": "Sorted family names; lexicographically first create case in even family positions and edit case in odd positions, independent of model outputs",
+  "test_manifest_sha256": "b34cd5a5b0c36656ad25150c91a35fc2a02eded516c15daad01bf556043b56d7",
+  "cases": [
+    {
+      "case_id": "binary_search_create_01",
+      "group_id": "binary_search",
+      "mode": "create",
+      "original_index": 0
+    },
+    {
+      "case_id": "orbit_create_01",
+      "group_id": "orbit",
+      "mode": "create",
+      "original_index": 6
+    },
+    {
+      "case_id": "traffic_light_create_01",
+      "group_id": "traffic_light",
+      "mode": "create",
+      "original_index": 12
+    },
+    {
+      "case_id": "sorting_bars_edit_01",
+      "group_id": "sorting_bars",
+      "mode": "edit",
+      "original_index": 21
+    },
+    {
+      "case_id": "water_cycle_edit_01",
+      "group_id": "water_cycle",
+      "mode": "edit",
+      "original_index": 27
+    },
+    {
+      "case_id": "circuit_edit_01",
+      "group_id": "circuit",
+      "mode": "edit",
+      "original_index": 33
+    }
+  ]
+}
