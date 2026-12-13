@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 
 import torch
+from case_selection import select_cases
 from model_resolution import BASE_MODEL, resolve_model
 from peft import PeftModel
 from prepare_pilot import SYSTEM
@@ -35,12 +36,16 @@ def main() -> None:
     parser.add_argument("--mode", choices=("create", "edit"), help="Optional mode filter for a pilot")
     parser.add_argument("--creation-repetition-penalty", type=float, default=1.0)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--case-list", type=Path, help="Frozen test subset with original indices and manifest hash")
     args = parser.parse_args()
     if args.creation_repetition_penalty < 1.0:
         parser.error("--creation-repetition-penalty must be at least 1.0")
+    if args.case_list and (args.split != "test" or args.mode or args.limit is not None):
+        parser.error("--case-list requires --split test and cannot combine with --mode or --limit")
     selected_model = resolve_model(args.model, Path.cwd() / "competition/submission.yaml")
     args.out.mkdir(parents=True, exist_ok=False)
-    rows = list(enumerate(json.loads(line) for line in (ROOT / "data" / f"{args.split}.jsonl").read_text().splitlines()))
+    manifest_path = ROOT / "data" / f"{args.split}.jsonl"
+    rows = select_cases(manifest_path, args.case_list) if args.case_list else list(enumerate(json.loads(line) for line in manifest_path.read_text().splitlines()))
     if args.mode:
         rows = [(index, row) for index, row in rows if row["mode"] == args.mode]
     if args.limit is not None:
@@ -100,6 +105,7 @@ def main() -> None:
         "split": args.split,
         "seed": args.seed,
         "mode_filter": args.mode,
+        "case_list": str(args.case_list) if args.case_list else None,
         "creation_repetition_penalty": args.creation_repetition_penalty,
         "passed": passed,
         "attempted": len(records),
