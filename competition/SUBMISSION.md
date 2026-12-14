@@ -8,6 +8,7 @@
 - Team lead: @omkar-12bits
 - Branch of the public fork that holds the final code: `ft-gemma`
 - Public writeup: https://huggingface.co/spaces/bitsTobyte/halo-manim-gemma4
+- X post: https://x.com/Cursor0P/status/2132380808774324662
 
 ## What changed and why
 
