@@ -20,7 +20,7 @@ On a score-independent six-case rerun subset, the base passed 0/18 first-respons
 
 ## How to reproduce
 
-A private selector check in the Halo image reproduced the seed-42 source counts, base 0/6 and v2 5/6, in 444 GPU running seconds. `run.command` and `finetune.eval_command` download the pinned public dataset, select the base or published adapter from this checkout's manifest, and score the frozen six-case subset. Set `HALO_REPRO_SEED` to 42, 43 or 44 for a matched run. A credential-free run from clean base and submitted checkouts, and its cold-cache runtime, remain untested.
+A private selector check in the Halo image reproduced the seed-42 source counts, base 0/6 and v2 5/6, in 444 GPU running seconds. `run.command` and `finetune.eval_command` download the pinned public dataset, select the base or published adapter from this checkout's manifest, and score the frozen six-case subset at seeds 42, 43 and 44 in one invocation. A credential-free run from clean base and submitted checkouts, and its cold-cache runtime, remain untested.
 
 ## What it builds on
 
