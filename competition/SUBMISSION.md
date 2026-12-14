@@ -6,11 +6,12 @@
 - Model: google/gemma-4-E2B-it
 - Best-use tracks: none claimed
 - Team lead: @omkar-12bits
-- Branch of the public fork that holds the final code: pending; work is private
+- Branch of the public fork that holds the final code: `ft-gemma`
+- Public writeup: https://huggingface.co/spaces/bitsTobyte/halo-manim-gemma4
 
 ## What changed and why
 
-Halo SFT trained a LoRA adapter for the pinned Gemma 4 E2B instruction model on 37 Manim creation and edit conversations. The selected recipe is `competition/manim_agent/configs/final-e2b-lora-v2.yaml`, and the adapter is checkpoint-74. Data conversion and frozen evaluation live under `competition/manim_agent/`. The output contract asks for a complete `class Main(Scene)` program; source-contract gains are concentrated in targeted edits.
+Halo SFT trained a LoRA adapter for the pinned Gemma 4 E2B instruction model on 37 Manim creation and edit conversations. The selected recipe is `competition/manim_agent/configs/final-e2b-lora-v2.yaml`, and the [public adapter](https://huggingface.co/bitsTobyte/halo-manim-gemma4-e2b-lora/tree/fa30a7d5425035efca05b144fc03c4887843fe9c) is checkpoint-74. [Public data and evaluation code](https://huggingface.co/datasets/bitsTobyte/halo-manim-gemma4-data/tree/ba6e628bab8ed93177ab1cd64f6b7d44c8a54e0f) are pinned. The output contract asks for a complete `class Main(Scene)` program; source-contract gains are concentrated in targeted edits.
 
 ## Result
 
@@ -18,7 +19,7 @@ On a score-independent six-case rerun subset, the base passed 0/18 first-respons
 
 ## How to reproduce
 
-A private selector check in the Halo image reproduced the seed-42 source counts, base 0/6 and v2 5/6, in 444 GPU running seconds. The credential-free clean-checkout command, public model and dataset links, and measured cold-cache runtime are pending. `run.command` and `finetune.eval_command` remain empty until the same command succeeds on the base commit and submitted branch.
+A private selector check in the Halo image reproduced the seed-42 source counts, base 0/6 and v2 5/6, in 444 GPU running seconds. `run.command` and `finetune.eval_command` download the pinned public dataset, select the base or published adapter from this checkout's manifest, and score the frozen six-case subset. Set `HALO_REPRO_SEED` to 42, 43 or 44 for a matched run. A credential-free run from clean base and submitted checkouts, and its cold-cache runtime, remain untested.
 
 ## What it builds on
 

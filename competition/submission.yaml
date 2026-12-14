@@ -54,7 +54,8 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: >-
+    python -c 'import os,runpy,sys,tempfile; from huggingface_hub import snapshot_download; p=snapshot_download(repo_id="bitsTobyte/halo-manim-gemma4-data",repo_type="dataset",revision="ba6e628bab8ed93177ab1cd64f6b7d44c8a54e0f"); sys.path.insert(0,p); sys.argv=["evaluate.py","--model","auto","--base-revision","4adf15748de9e1a0097b6274cee9c15836c41c37","--split","test","--case-list",p+"/data/repro6_case_list.json","--seed",os.environ.get("HALO_REPRO_SEED","42"),"--max-new-tokens","3072","--out",tempfile.mkdtemp(prefix="halo-manim-repro6-")+"/run"]; runpy.run_path(p+"/evaluate.py",run_name="__main__")'
   config: "competition/manim_agent/configs/final-e2b-lora-v2.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -108,15 +109,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "bitsTobyte/halo-manim-gemma4-e2b-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/manim_agent/configs/final-e2b-lora-v2.yaml"            # path of the Halo config you trained with
   command: "bash /configs/run_final_v2.sh"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/bitsTobyte/halo-manim-gemma4-data/tree/ba6e628bab8ed93177ab1cd64f6b7d44c8a54e0f"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/manim_agent/prepare_final.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: >-
+    python -c 'import os,runpy,sys,tempfile; from huggingface_hub import snapshot_download; p=snapshot_download(repo_id="bitsTobyte/halo-manim-gemma4-data",repo_type="dataset",revision="ba6e628bab8ed93177ab1cd64f6b7d44c8a54e0f"); sys.path.insert(0,p); sys.argv=["evaluate.py","--model","auto","--base-revision","4adf15748de9e1a0097b6274cee9c15836c41c37","--split","test","--case-list",p+"/data/repro6_case_list.json","--seed",os.environ.get("HALO_REPRO_SEED","42"),"--max-new-tokens","3072","--out",tempfile.mkdtemp(prefix="halo-manim-repro6-")+"/run"]; runpy.run_path(p+"/evaluate.py",run_name="__main__")'
+  eval_data: "https://huggingface.co/datasets/bitsTobyte/halo-manim-gemma4-data/tree/ba6e628bab8ed93177ab1cd64f6b7d44c8a54e0f/data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -144,7 +146,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -156,7 +158,7 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["https://huggingface.co/datasets/sebastianboehler/autoresearch-manim/tree/31231ff601a0352872a1c6519faba7b97034f2b3"]       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/bitsTobyte/halo-manim-gemma4"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -168,4 +170,4 @@ limitations: "The official Halo image lacks Manim and FFmpeg; the credential-fre
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "google/gemma-4-E2B-it"}
+extra: {model: "google/gemma-4-E2B-it", dataset_revision: "ba6e628bab8ed93177ab1cd64f6b7d44c8a54e0f", adapter_revision: "fa30a7d5425035efca05b144fc03c4887843fe9c"}
